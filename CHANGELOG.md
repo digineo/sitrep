@@ -5,6 +5,8 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-08
+
 ### Security
 
 - sitrep now requires Go 1.27.5. Go 1.27.4 fixed a crash of the HTTP/1
@@ -186,7 +188,8 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `make build` and the image embed. `sitrep serve` logs them on startup,
   the console shows them below the signed-in admin.
 
-[Unreleased]: https://github.com/digineo/sitrep/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/digineo/sitrep/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/digineo/sitrep/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/digineo/sitrep/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/digineo/sitrep/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/digineo/sitrep/compare/v0.2.1...v0.3.0
