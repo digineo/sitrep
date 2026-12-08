@@ -31,12 +31,8 @@ export default defineConfig(
 
     rules: {
       // Where the house style differs from what `customize` sets.
-      "@stylistic/array-bracket-newline":          ["error", "consistent"],
-      "@stylistic/array-element-newline":          ["error", "consistent"],
-      "@stylistic/brace-style":                    ["error", "1tbs", { allowSingleLine: false }],
-      "@stylistic/function-call-argument-newline": ["error", "consistent"],
-      "@stylistic/function-paren-newline":         ["error", "multiline-arguments"],
-      "@stylistic/indent":                         ["error", 2, {
+      "@stylistic/brace-style": ["error", "1tbs", { allowSingleLine: false }],
+      "@stylistic/indent":      ["error", 2, {
         VariableDeclarator: {
           var:   2,
           let:   2,
@@ -54,59 +50,30 @@ export default defineConfig(
         },
       }],
       // One entry per line once an object literal has two of them.
-      "@stylistic/object-curly-newline": ["error", {
-        ObjectExpression: {
-          multiline:     true,
-          minProperties: 2,
-        },
-        ObjectPattern: {
-          multiline:  true,
-          consistent: true,
-        },
-        ImportDeclaration: {
-          multiline:  true,
-          consistent: true,
-        },
-        ExportDeclaration: {
-          multiline:  true,
-          consistent: true,
-        },
-        TSTypeLiteral: {
-          multiline:  true,
-          consistent: true,
-        },
-        TSInterfaceBody: {
-          multiline:  true,
-          consistent: true,
-        },
+      "@stylistic/list-style": ["error", {
+        overrides: { ObjectExpression: { singleLine: { maxItems: 1 } } },
       }],
-      "@stylistic/object-property-newline":         ["error"],
-      "@stylistic/padding-line-between-statements": ["error",
-        {
-          blankLine: "always",
-          prev:      "block-like",
-          next:      "*",
-        },
-        {
-          blankLine: "never",
-          prev:      "block-like",
-          next:      ["break", "return"],
-        },
-        {
-          blankLine: "never",
-          prev:      ["if", "switch", "for"],
-          next:      ["if", "switch", "for"],
-        },
-        {
-          blankLine: "always",
-          prev:      ["break", "return"],
-          next:      "case",
-        },
-        {
-          blankLine: "always",
-          prev:      "function",
-          next:      "function",
-        }],
+      "@stylistic/padding-line-between-statements": ["error", {
+        blankLine: "always",
+        prev:      "block-like",
+        next:      "*",
+      }, {
+        blankLine: "never",
+        prev:      "block-like",
+        next:      ["break", "return"],
+      }, {
+        blankLine: "never",
+        prev:      ["if", "switch", "for"],
+        next:      ["if", "switch", "for"],
+      }, {
+        blankLine: "always",
+        prev:      ["break", "return"],
+        next:      "case",
+      }, {
+        blankLine: "always",
+        prev:      "function",
+        next:      "function",
+      }],
       "@stylistic/quotes": ["error", "double", {
         avoidEscape:           true,
         allowTemplateLiterals: "avoidEscape",
@@ -155,11 +122,9 @@ export default defineConfig(
     // Test tables keep one case per line, objects in it included.
     files: ["**/*.test.ts", "e2e/**/*.spec.ts"],
     rules: {
-      "@stylistic/object-curly-newline": ["error", {
-        multiline:  true,
-        consistent: true,
+      "@stylistic/list-style": ["error", {
+        overrides: { ObjectExpression: { singleLine: { maxItems: Infinity } } },
       }],
-      "@stylistic/object-property-newline": ["error", { allowAllPropertiesOnSameLine: true }],
     },
   },
 )

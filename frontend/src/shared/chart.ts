@@ -3,7 +3,12 @@ import type { Axis, SeriesData, Span } from "./payload"
 
 /** palette holds the series colors, legible on light and dark backgrounds. */
 export const palette = [
-  "#2f6feb", "#e0a52b", "#2f9e6b", "#c2459f", "#0f9fb4", "#8b6fe0",
+  "#2f6feb",
+  "#e0a52b",
+  "#2f9e6b",
+  "#c2459f",
+  "#0f9fb4",
+  "#8b6fe0",
 ]
 
 /** seriesColor returns the color of the i-th series. */
