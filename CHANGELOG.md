@@ -5,6 +5,17 @@ is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+
+- sitrep now requires Go 1.27.5. Go 1.27.4 fixed a crash of the HTTP/1
+  server caused by a race in `MaxBytesReader` (GO-2026-6859), which
+  sitrep's request handling reaches. Binaries built with Go 1.27.3 or older
+  are affected.
+- ws 8.23.1, used by Happy DOM, fixes unbounded memory use by automatic
+  pong responses (GHSA-37g9-w4hg-h9qr). minimatch 11.0.11, used by ESLint
+  and typescript-eslint, fixes GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4.
+  Neither is part of a release build.
+
 ## [0.4.0] - 2026-11-09
 
 ### Added

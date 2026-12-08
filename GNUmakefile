@@ -2,7 +2,7 @@
 GO_TAGS = "" dev testauth
 
 GOLANGCI_LINT = github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
-AIR           = github.com/air-verse/air@v1.67.4
+AIR           = github.com/air-verse/air@v1.67.5
 
 # Build information for the release binary and image, see internal/buildinfo.
 VERSION   = $(shell git describe --tags --exact-match 2>/dev/null)
